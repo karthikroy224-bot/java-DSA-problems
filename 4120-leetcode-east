@@ -1,0 +1,13 @@
+class Solution {
+    public int countDominantElements(int[] nums) {
+        int size =nums.length;
+        int count=0;
+        if(size == 1){return 1;}
+        if(nums[0]>=nums[1]){count++;}
+        for(int i=1;i<size-1;i++){
+            if(nums[i]*2>=nums[i-1]+nums[i+1]){count++;}
+        }
+        if(nums[size-1]>=nums[size-2]){count++;}
+        return count;
+    }
+}
